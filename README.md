@@ -1,0 +1,131 @@
+# KaruKeep（カルキープ）
+
+**せっかく軽くした画像を、軽いまま届ける。**  
+**Keep optimized images lightweight.**
+
+> [!IMPORTANT]
+> **現在の開発状況 / Development Status**  
+> 本リポジトリは初期整備段階（`0.1.0` 開発準備中）です。画像配信の最適化機能そのものは**まだ実装されていません**。
+
+---
+
+## 日本語（Japanese）
+
+### 概要
+
+**KaruKeep（カルキープ）** は、WordPress のレスポンシブ画像配信において、ファイル容量が元画像やより高解像度な画像よりも大きくなってしまった縮小画像の配信を防ぐことを目的とした WordPress プラグインです。
+
+画像を再圧縮して軽量化するのではなく、**既に存在する画像の中から、解像度とファイル容量の観点で効率のよい画像が選ばれるようにすること**を目指しています。
+
+### 名前の由来
+
+日本語の「**軽い（Karu）**」と英語の「**維持する（Keep）**」を組み合わせた造語です。
+
+### 開発背景と解決しようとしている問題
+
+WordPress では画像のアップロード時に複数サイズの縮小画像が自動生成されます。しかし、あらかじめ最適化された画像をアップロードした場合、WordPress による再エンコードの結果として、解像度が低いにもかかわらずファイル容量が元画像より大きくなることがあります。
+
+実際に発生した例：
+
+| 画像 | 解像度 | ファイル容量 |
+|---|---|---:|
+| 元画像 | 1672×941 | 82.6KB |
+| 縮小画像 | 1024×576 | 108KB |
+
+WordPress 標準のレスポンシブ画像機能（`srcset`）は表示幅やデバイスピクセル比などから画像を選択しますが、候補画像のファイル容量は直接考慮されません。その結果、スマートフォンなどでの閲覧時に、元画像より容量が大きい縮小画像が選択され、無駄な通信量が発生することがあります。
+
+KaruKeep は、この課題に対する以前の試み（WebP 縮小画像の容量比較関数 `mishou_remove_larger_webp_subsizes`）を発展させ、独立した WordPress プラグインとして開発するプロジェクトです。
+
+### 開発コンセプト
+
+- 元画像より容量が大きい縮小画像の配信を防ぐ
+- 縮小画像同士の容量の逆転にも対応する
+- WebP に限定せず、JPEG、PNG、AVIF などにも対応する
+- WordPress 標準のレスポンシブ画像機能を活用する
+- 画像の再圧縮や再エンコードを行わない
+- 画像ファイルや既存記事を破壊的に変更しない
+- 既存のアップロード済み画像にも適用できるようにする
+- プラグインを無効化することで元の動作に戻せるようにする
+- 外部サービスや外部通信に依存しない
+- サーバーへの処理負荷を極力抑える
+- 設定や操作が不要なシンプルなプラグインを目指す
+
+### 開発予定の機能（未実装）
+
+※以下は開発予定の機能であり、現時点では実装されていません。
+
+- レスポンシブ画像候補（`srcset` 等）から、より高解像度な画像以上のファイル容量を持つ縮小画像を除外する仕組み
+- 元画像と縮小画像の比較だけでなく、縮小画像同士の容量逆転を考慮した候補選定アルゴリズム
+- JPEG / PNG / WebP / AVIF など複数フォーマットへの対応
+- 既存のアップロード済み画像に対する非破壊での自動適用
+
+設計上の検討事項や開発状況の詳細は以下を参照してください。
+
+- [仕様書（docs/specification.md）](./docs/specification.md)
+- [設計方針・検討事項（docs/design.md）](./docs/design.md)
+- [開発状況（docs/development-status.md）](./docs/development-status.md)
+
+---
+
+## English
+
+### Overview
+
+**KaruKeep** is a WordPress plugin under development designed to prevent inefficient responsive image delivery—specifically, cases where WordPress-generated resized sub-sizes end up with a larger file size than the original image or higher-resolution variants.
+
+Rather than recompressing images, KaruKeep aims to ensure that **efficient images are delivered from the already existing image files** based on both resolution and file size.
+
+### Name Origin
+
+"KaruKeep" combines the Japanese word **Karu** (軽い, *lightweight*) and the English word **Keep** (*to maintain*).
+
+### Background & Problem
+
+When an already optimized image is uploaded to WordPress, WordPress automatically generates multiple resized sub-sizes. Due to re-encoding, a lower-resolution sub-size can occasionally become larger in file size than the original image.
+
+Observed example:
+
+| Image | Resolution | File Size |
+|---|---|---:|
+| Original | 1672×941 | 82.6KB |
+| Resized sub-size | 1024×576 | 108KB |
+
+WordPress responsive images (`srcset`) let browsers choose candidates based on viewport width and pixel density without directly factoring in file size. As a result, visitors on smaller screens may end up downloading a lower-resolution image that is actually heavier than the original.
+
+### Concept
+
+- Prevent delivery of sub-sizes larger in file size than the original image
+- Handle file-size inversions among sub-sizes themselves
+- Support multiple image formats (JPEG, PNG, WebP, AVIF, etc.), not limited to WebP
+- Leverage WordPress standard responsive image features
+- No recompression or re-encoding of images
+- Non-destructive: never alter existing image files or post content
+- Applicable to already uploaded images
+- Fully reversible by deactivating the plugin
+- No external services or network requests
+- Minimal server overhead and a simple, zero-configuration experience
+
+### Planned Features (Not Yet Implemented)
+
+*Note: The features below are planned and have not been implemented yet.*
+
+- Filtering inefficient resized image candidates (e.g., in `srcset`) whose file size exceeds or matches a higher-resolution candidate
+- Comparison algorithm handling both original-vs-subsize and subsize-vs-subsize file size inversions
+- Format-agnostic handling across JPEG, PNG, WebP, AVIF, etc.
+- Non-destructive support for existing Media Library images
+
+### Current Status
+
+Initial project scaffolding and documentation setup (`0.1.0` preparation) are complete. Core image delivery optimization logic has not been implemented yet.
+
+---
+
+## ライセンス / License
+
+`GPL-2.0-or-later`（GNU General Public License v2.0 or later）
+
+ライセンス全文は [LICENSE](./LICENSE) を参照してください。
+
+## 作者 / Author
+
+- **natade**

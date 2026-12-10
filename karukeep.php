@@ -1,0 +1,38 @@
+<?php
+/**
+ * Plugin Name: KaruKeep
+ * Description: Optimizes responsive image delivery without recompression.
+ * Version: 0.1.0
+ * Author: natade
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: karukeep
+ * Domain Path: /languages
+ *
+ * @package KaruKeep
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! defined( 'KARUKEEP_VERSION' ) ) {
+	/**
+	 * プラグインのバージョン番号。
+	 */
+	define( 'KARUKEEP_VERSION', '0.1.0' );
+}
+
+if ( ! defined( 'KARUKEEP_PLUGIN_FILE' ) ) {
+	/**
+	 * メインプラグインファイルの絶対パス。
+	 */
+	define( 'KARUKEEP_PLUGIN_FILE', __FILE__ );
+}
+
+if ( ! defined( 'KARUKEEP_PLUGIN_DIR' ) ) {
+	/**
+	 * プラグインディレクトリの絶対パス。
+	 */
+	define( 'KARUKEEP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+}
