@@ -4,7 +4,7 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: Phase 1（設計詳細化フェーズ）— 初期整備および v0.1.0 MVP 大方針の合意完了
+- **フェーズ**: Phase 1 完了 → Phase 2（v0.1.0 コア機能実装）着手可能
 - **現在バージョン**: `0.1.0`（開発中・画像配信最適化機能は未実装）
 - **最終更新日**: 2026-12-11
 
@@ -34,50 +34,41 @@
   - v0.1.0 範囲：`wp_calculate_image_srcset` による `srcset` 最適化に集中（`src` 置換等は v0.2.0 以降で検討）
   - 容量取得：`filesize` メタデータ優先、欠損時のみ `wp_filesize()` フォールバック＋同一リクエスト内メモリキャッシュ
   - 管理画面：v0.1.0 では設定画面なし（ゼロコンフィグ）
+- WordPress コアの一次仕様調査を実施し、`docs/design.md`・`docs/specification.md` に v0.1.0 詳細設計を整理
+  - `wp_calculate_image_srcset()` の挙動確認（`wp_image_matches_ratio()` による事前アスペクト比フィルタ、`count( $sources ) < 2` での `false` 返却、`$image_meta['file']`＝`-scaled` 側が最大候補になる仕様）
+  - `wp_filesize()` および添付ファイルメタデータ `filesize` の仕様確認（WordPress 6.0 導入、失敗時は `false` ではなく `0` を返却するため `> 0` で判定）
+  - v0.1.0 の詳細設計案（幅降順・単調容量フィルタ、`>=` 判定、容量不明候補の安全保持、優先度 `20`、`includes/srcset.php` のモジュール構成、ターゲット WP 6.0+ / PHP 7.4+ 案）を確定案として記載
 
 ## 3. 未完了の作業
 
-- PHP 実行環境での `karukeep.php` 構文チェック（`php -l`）
+- PHP 実行環境での構文チェック（`php -l`）および単体テスト実行
   - **状況**: 現在の作業環境に `php` コマンドが存在しないため**未実施**。
-- WordPress コアコードおよび参考 Trac チケット（#57781, #36477, #61597）の詳細精査
-- 設計方針の確定（`docs/design.md` の各検討事項の意思決定）
-- 対応 WordPress バージョン・PHP バージョンの確定および `readme.txt` / `karukeep.php` への反映
-- コア機能（比較アルゴリズムおよび WordPress フック連携）の実装
-- 単体試験・WordPress 結合試験の整備および実行
+- v0.1.0 コア機能（`includes/srcset.php` および `karukeep.php` からのフック登録）の実装
+- 単体試験スクリプト（`tests/`）の作成と実行
+- WordPress 実機環境（Local / WordPress Playground / テスト用 WP 等）での結合・動作確認
+- 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
 
 ## 4. 次に行う作業
 
-1. **検証環境の準備と構文確認（Step 1）**
-   - ローカル検証環境（PHP CLI および WordPress 環境：LocalWP / wp-env / Docker / XAMPP 等）を決め、PHP CLI で `php -l karukeep.php` を実行して結果を本ファイルへ記録する。
-   - 「元画像より縮小画像が大きくなる」現象を再現できる検証用画像セット（WebP / JPEG / PNG / AVIF、切り抜き用、2560px 超の `-scaled` 発生用）を用意する。
-2. **WordPress コア実装と Trac チケットの調査（Step 2）**
-   - `wp_calculate_image_srcset()`、`wp_image_matches_ratio()`、添付ファイルメタデータの `filesize` 仕様（WordPress 6.0 以降を含む）を確認する。
-   - Trac #57781 / #36477 / #61597 の詳細を確認し、`docs/design.md` に一次情報として反映する。
-3. **v0.1.0 詳細設計の確定（Step 3）**
-   - 残る詳細論点を決定し、`docs/specification.md` と `docs/design.md` を更新する。
-     1. 比較アルゴリズムの境界条件（幅 vs 面積、同容量時 `>=` / `>` の扱い、一部候補のみ容量不明時の扱い）
-     2. `-scaled` 画像と `original_image` の比較基準、および `$sources` と `$image_meta` の対応付け方法
-     3. `srcset` 候補が 1 件以下になった場合の WordPress コア挙動と安全策
-     4. MIME タイプ混在時および切り抜き画像の扱い、フック優先度
-   - 対応 WordPress / PHP の最小バージョンを確定する。
-4. **コアロジック実装と単体試験（Step 4）**
-   - WordPress 非依存の純粋な比較関数を `includes/` に切り出し、`tests/` で境界値テストを行う。
-5. **WordPress フック結合・実機検証・仕上げ（Step 5〜6）**
-   - `karukeep.php` からフックを登録し、新規・既存画像、複数形式、キャッシュ、プラグイン無効化時の復帰を実機確認する。
-   - `readme.txt` の対応バージョン確定、`CHANGELOG.md` 更新、配布 ZIP 除外対象（`references/` 等）の整理を行う。
+1. **v0.1.0 詳細設計の最終確認と実装着手（Phase 2）**
+   - `docs/design.md` の v0.1.0 詳細設計案（`includes/srcset.php` 構成・アルゴリズム・フォールバック）に問題がなければ実装へ進む。
+   - 純粋関数 `karukeep_filter_srcset_candidates()` と WordPress フック連携 `karukeep_filter_image_srcset()` を `includes/srcset.php` へ実装し、`karukeep.php` から読み込んでフック登録する。
+2. **単体試験の作成（`tests/`）**
+   - 外部ライブラリなしで実行できる軽量な PHP テストスクリプト（元画像逆転、縮小画像同士の逆転、同容量 `>=`、一部容量不明、`x` 記述子混在、1件のみケース等）を `tests/` に整備する。
+3. **検証環境の準備とテスト・実機確認（Phase 3）**
+   - PHP CLI（`php -l` および単体テスト実行）と WordPress 検証環境（Local / WordPress Playground / テストサイト等）を用意し、実画像セット（WebP / JPEG / PNG / AVIF、切り抜き、`-scaled` 画像、過去記事）で動作確認を行う。
+4. **v0.1.0 仕上げ**
+   - 実機検証結果をもとに `readme.txt` の対応バージョン・`CHANGELOG.md` を更新し、配布 ZIP 除外ルール（`references/`・`tests/` 等）を確認する。
 
-## 5. 未解決の技術的課題
+## 5. 未解決の技術的課題（実機検証・次期版向け）
 
-詳細は [docs/design.md](./design.md) を参照。v0.1.0 実装に向けて残る主な未解決課題は以下の通り。
-
-- 比較アルゴリズムの境界条件（`>=` か `>` か、一部候補のみ容量不明時の扱い）
-- `srcset` 候補が 1 件以下になった際の WordPress コア挙動と整合性
-- `-scaled` 画像と `original_image` が存在する場合の比較基準、および `$sources` と `$image_meta` の対応付け方法
-- ハードクロップ画像・アスペクト比が異なる画像のエッジケース
-- 同一添付ファイル内で複数フォーマット（JPEG / WebP / AVIF 等）が混在する場合の比較可否
-- キャッシュプラグイン・画像変換プラグイン・CDN 系プラグインとの共存とフック優先度
-- WordPress / PHP の最小対応バージョン決定
-- （v0.2.0 以降検討）記事本文に直接記載された `src` 属性や `image_downsize` の扱い
+- WordPress 実機での確認項目：
+  - ブロックエディタ / クラシックエディタ / `wp_get_attachment_image()` / アイキャッチでの `srcset` 出力確認
+  - キャッシュプラグイン・`<picture>` 変換系プラグイン・CDN / オフロード系プラグイン併用時の動作確認
+  - WordPress / PHP の最終対応バージョン確定（現状ターゲット案：WP 6.0+ / PHP 7.4+）
+- v0.2.0 以降の検討課題：
+  - `src` 属性が重い縮小画像かつ絞り込み後に残候補が 1 件のみになるケース（WordPress コアが `srcset` を省略するケース）への対策（`wp_content_img_tag` による `src` 置換等）
+  - 開発者向けカスタムフィルターや動作確認用の軽量な診断手段の要否
 
 ## 6. 実装時に注意する事項
 
