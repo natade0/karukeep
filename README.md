@@ -5,7 +5,7 @@
 
 > [!IMPORTANT]
 > **現在の開発状況 / Development Status**  
-> 本リポジトリは初期整備段階（`0.1.0` 開発準備中）です。画像配信の最適化機能そのものは**まだ実装されていません**。
+> `0.1.0` のコア機能（`wp_calculate_image_srcset` による `srcset` 候補の最適化）を実装済みですが、PHP 環境での構文確認および WordPress 実機での動作検証は**まだ完了していません**。本番サイトへの導入は検証完了後に行ってください。
 
 ---
 
@@ -50,14 +50,18 @@ KaruKeep は、この課題に対する以前の試み（WebP 縮小画像の容
 - サーバーへの処理負荷を極力抑える
 - 設定や操作が不要なシンプルなプラグインを目指す
 
-### 開発予定の機能（未実装）
+### 現在の実装機能・開発予定（`0.1.0` 検証前）
 
-※以下は開発予定の機能であり、現時点では実装されていません。
+#### v0.1.0 実装済み（実機検証待ち）
 
-- レスポンシブ画像候補（`srcset` 等）から、より高解像度な画像以上のファイル容量を持つ縮小画像を除外する仕組み
-- 元画像と縮小画像の比較だけでなく、縮小画像同士の容量逆転を考慮した候補選定アルゴリズム
-- JPEG / PNG / WebP / AVIF など複数フォーマットへの対応
-- 既存のアップロード済み画像に対する非破壊での自動適用
+- `wp_calculate_image_srcset` フィルターを用いた `srcset` 候補からの非効率な縮小画像の除外（元画像比較＋縮小画像同士の容量逆転に対応）
+- JPEG / PNG / WebP / AVIF 等フォーマット非依存での容量・幅比較
+- 添付ファイルメタデータ（`filesize`）優先利用＋欠損時のみ `wp_filesize()` フォールバック＆リクエスト内メモリキャッシュによる既存画像対応
+
+#### v0.2.0 以降の検討事項（未実装）
+
+- 記事本文の `<img src="...">` 直接指定 URL や `image_downsize` への非破壊対応（実機運用で必要性を評価のうえ検討）
+- 開発者向けカスタムフィルターや動作確認用の軽量な診断手段の要否
 
 設計上の検討事項や開発状況の詳細は以下を参照してください。
 
@@ -105,18 +109,14 @@ WordPress responsive images (`srcset`) let browsers choose candidates based on v
 - No external services or network requests
 - Minimal server overhead and a simple, zero-configuration experience
 
-### Planned Features (Not Yet Implemented)
+### Current Status & Features
 
-*Note: The features below are planned and have not been implemented yet.*
-
-- Filtering inefficient resized image candidates (e.g., in `srcset`) whose file size exceeds or matches a higher-resolution candidate
-- Comparison algorithm handling both original-vs-subsize and subsize-vs-subsize file size inversions
-- Format-agnostic handling across JPEG, PNG, WebP, AVIF, etc.
-- Non-destructive support for existing Media Library images
-
-### Current Status
-
-Initial project scaffolding and documentation setup (`0.1.0` preparation) are complete. Core image delivery optimization logic has not been implemented yet.
+- **Implemented for v0.1.0 (pending PHP syntax check and WordPress runtime verification):**
+  - Filtering inefficient resized image candidates via `wp_calculate_image_srcset` (handles both original-vs-subsize and subsize-vs-subsize file size inversions)
+  - Format-agnostic width and file-size comparison across JPEG, PNG, WebP, AVIF, etc.
+  - Non-destructive support for existing images using attachment `filesize` metadata with cached `wp_filesize()` fallback
+- **Under consideration for v0.2.0+ (not yet implemented):**
+  - Handling direct `<img src="...">` URLs or `image_downsize` if needed after real-world testing
 
 ---
 

@@ -4,8 +4,8 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: Phase 1 完了 → Phase 2（v0.1.0 コア機能実装）着手可能
-- **現在バージョン**: `0.1.0`（開発中・画像配信最適化機能は未実装）
+- **フェーズ**: Phase 2（v0.1.0 コア機能実装完了）→ 単体テスト整備・実機検証待ち
+- **現在バージョン**: `0.1.0`（開発中・実機検証前）
 - **最終更新日**: 2026-12-11
 
 ## 2. 完了した作業
@@ -38,26 +38,26 @@
   - `wp_calculate_image_srcset()` の挙動確認（`wp_image_matches_ratio()` による事前アスペクト比フィルタ、`count( $sources ) < 2` での `false` 返却、`$image_meta['file']`＝`-scaled` 側が最大候補になる仕様）
   - `wp_filesize()` および添付ファイルメタデータ `filesize` の仕様確認（WordPress 6.0 導入、失敗時は `false` ではなく `0` を返却するため `> 0` で判定）
   - v0.1.0 の詳細設計案（幅降順・単調容量フィルタ、`>=` 判定、容量不明候補の安全保持、優先度 `20`、`includes/srcset.php` のモジュール構成、ターゲット WP 6.0+ / PHP 7.4+ 案）を確定案として記載
+- v0.1.0 コア機能を実装（PHP CLI 不在のため構文チェック・実機確認は未実施）
+  - [includes/srcset.php](../includes/srcset.php) を新規作成（純粋比較関数 `karukeep_filter_srcset_candidates()`、`karukeep_resolve_filesize()`、`karukeep_extract_basename_from_url()`、`karukeep_build_metadata_file_info()`、`karukeep_filter_image_srcset()`）
+  - [karukeep.php](../karukeep.php) から `includes/srcset.php` を読み込み、`wp_calculate_image_srcset`（優先度 `20`）へフック登録
+  - 不要になった `includes/.gitkeep` を削除し、`docs/design.md`・`README.md`・`CHANGELOG.md` の整合性を更新
 
 ## 3. 未完了の作業
 
-- PHP 実行環境での構文チェック（`php -l`）および単体テスト実行
+- PHP 実行環境での構文チェック（`php -l karukeep.php` / `php -l includes/srcset.php`）および単体テスト実行
   - **状況**: 現在の作業環境に `php` コマンドが存在しないため**未実施**。
-- v0.1.0 コア機能（`includes/srcset.php` および `karukeep.php` からのフック登録）の実装
 - 単体試験スクリプト（`tests/`）の作成と実行
 - WordPress 実機環境（Local / WordPress Playground / テスト用 WP 等）での結合・動作確認
 - 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
 
 ## 4. 次に行う作業
 
-1. **v0.1.0 詳細設計の最終確認と実装着手（Phase 2）**
-   - `docs/design.md` の v0.1.0 詳細設計案（`includes/srcset.php` 構成・アルゴリズム・フォールバック）に問題がなければ実装へ進む。
-   - 純粋関数 `karukeep_filter_srcset_candidates()` と WordPress フック連携 `karukeep_filter_image_srcset()` を `includes/srcset.php` へ実装し、`karukeep.php` から読み込んでフック登録する。
-2. **単体試験の作成（`tests/`）**
-   - 外部ライブラリなしで実行できる軽量な PHP テストスクリプト（元画像逆転、縮小画像同士の逆転、同容量 `>=`、一部容量不明、`x` 記述子混在、1件のみケース等）を `tests/` に整備する。
-3. **検証環境の準備とテスト・実機確認（Phase 3）**
+1. **単体試験の作成（`tests/`）**
+   - 外部ライブラリなしで実行できる軽量な PHP テストスクリプト（元画像逆転、縮小画像同士の逆転、同容量 `>=`、一部容量不明、`x` 記述子混在、フォールバック＆キャッシュ等）を `tests/` に整備する。
+2. **検証環境の準備とテスト・実機確認（Phase 3）**
    - PHP CLI（`php -l` および単体テスト実行）と WordPress 検証環境（Local / WordPress Playground / テストサイト等）を用意し、実画像セット（WebP / JPEG / PNG / AVIF、切り抜き、`-scaled` 画像、過去記事）で動作確認を行う。
-4. **v0.1.0 仕上げ**
+3. **v0.1.0 仕上げ**
    - 実機検証結果をもとに `readme.txt` の対応バージョン・`CHANGELOG.md` を更新し、配布 ZIP 除外ルール（`references/`・`tests/` 等）を確認する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）

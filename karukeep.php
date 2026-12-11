@@ -36,3 +36,7 @@ if ( ! defined( 'KARUKEEP_PLUGIN_DIR' ) ) {
 	 */
 	define( 'KARUKEEP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 }
+
+require_once KARUKEEP_PLUGIN_DIR . 'includes/srcset.php';
+
+add_filter( 'wp_calculate_image_srcset', 'karukeep_filter_image_srcset', 20, 5 );

@@ -139,15 +139,16 @@ WordPress コアの `wp_calculate_image_srcset()` の処理を確認した結果
   - **PHP**: `7.4` 以上（`Requires PHP: 7.4` 候補、PHP 8.x 互換）
 - 実際の `readme.txt`・プラグインヘッダーへの確定記載は、実機検証を実施した後に反映する。
 
-### 2.14 v0.1.0 実装モジュール構成案
+### 2.14 v0.1.0 実装モジュール構成
 
 過剰なクラス分割や抽象化を避け、テストしやすい最小構成とする。
 
 - `karukeep.php`: プラグインヘッダー、直接アクセス防止、定数定義、`includes/srcset.php` の読み込みおよび `wp_calculate_image_srcset` フック登録（優先度 `20`）。
 - `includes/srcset.php`:
-  - `karukeep_filter_srcset_candidates( array $candidates )`: **WordPress 非依存の純粋関数**（幅降順・単調容量フィルタ。単体テストの主対象）。
-  - `karukeep_resolve_filesize( string $file_path )`: `wp_filesize()` フォールバックとリクエスト内静的キャッシュ。
-  - `karukeep_build_metadata_filesize_map( array $image_meta, int $attachment_id )`: `$image_meta` からベース名別の容量マップを構築。
+  - `karukeep_filter_srcset_candidates( array $sources, array $filesize_by_key )`: **WordPress 非依存の純粋関数**（幅降順・単調容量フィルタ。単体テストの主対象）。
+  - `karukeep_resolve_filesize( $file_path, $reset = false )`: `wp_filesize()` フォールバックとリクエスト内静的キャッシュ。
+  - `karukeep_extract_basename_from_url( $url )`: クエリ文字列等を除いた URL からのベース名抽出。
+  - `karukeep_build_metadata_file_info( array $image_meta )`: `$image_meta` から既知ファイル一覧およびメタデータ容量マップを構築。
   - `karukeep_filter_image_srcset( $sources, $size_array, $image_src, $image_meta, $attachment_id )`: `wp_calculate_image_srcset` フィルターのコールバック関数。
 
 ## 3. 参考資料
