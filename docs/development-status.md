@@ -4,8 +4,8 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: Phase 2（v0.1.0 コア機能実装完了）→ 単体テスト整備・実機検証待ち
-- **現在バージョン**: `0.1.0`（開発中・実機検証前）
+- **フェーズ**: Phase 3（検証フェーズ）— PHP 構文確認・単体テスト通過済み、WordPress 実機結合検証待ち
+- **現在バージョン**: `0.1.0`（開発中・WordPress 実機検証前）
 - **最終更新日**: 2026-12-11
 
 ## 2. 完了した作業
@@ -45,21 +45,27 @@
 - 外部依存なしの単体テストスクリプトを整備（PHP CLI 不在のため実行は未実施）
   - [tests/test-srcset.php](../tests/test-srcset.php) を新規作成（12 ケース：実例再現、縮小同士の逆転、同容量、部分欠損、非 `w` 記述子、メタデータ優先、欠損フォールバック＆キャッシュ、CDN 保護、日本語ファイル名・クエリ文字列・`-scaled`、オフロード不在時）
   - [tests/README.md](../tests/README.md) に実行コマンドを追記
+- PHP 8.3.37（FreeBSD / さくらレンタルサーバー CLI）にて構文チェック・単体テストを実行し全件通過を確認
+  - `php -l karukeep.php`：エラーなし
+  - `php -l includes/srcset.php`：エラーなし
+  - `php -l tests/test-srcset.php`：エラーなし
+  - `php tests/test-srcset.php`：`12 passed, 0 failed`（警告・エラーなし）
 
 ## 3. 未完了の作業
 
-- PHP 実行環境での構文チェック（`php -l karukeep.php` / `php -l includes/srcset.php` / `php -l tests/test-srcset.php`）および単体テスト実行（`php tests/test-srcset.php`）
-  - **状況**: 現在の作業環境に `php` コマンドが存在しないため**未実施**。
-- WordPress 実機環境（Local / WordPress Playground / テスト用 WP 等）での結合・動作確認
+- WordPress 実機環境（テスト用 WordPress / WordPress Playground / Local 等）での結合・動作確認
 - 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
+- 配布用 ZIP 作成手順（`references/`・`tests/` 等の除外）の整理
 
 ## 4. 次に行う作業
 
-1. **検証環境の準備とテスト・実機確認（Phase 3）**
-   - PHP CLI で構文チェックおよび `php tests/test-srcset.php` を実行し、結果を本ファイルへ記録する。
-   - WordPress 検証環境（Local / WordPress Playground / テストサイト等）を用意し、実画像セット（WebP / JPEG / PNG / AVIF、切り抜き、`-scaled` 画像、過去記事）で `srcset` 出力とプラグイン無効化復帰を確認する。
+1. **WordPress 実機での結合確認（Phase 3）**
+   - 検証用の WordPress 環境へ KaruKeep（`karukeep.php`、`includes/`、`languages/`、`LICENSE`、`readme.txt`）を導入する。
+   - 実画像セット（元画像より縮小画像が大きくなる WebP / PNG / JPEG / AVIF、切り抜き画像、`-scaled` 画像、既存記事）で出力 HTML の `<img srcset="...">` を確認する。
+   - プラグインを無効化した際に WordPress 標準の `srcset` へ即座に戻ることを確認する。
+   - 既存記事の本文・画像ファイル・DB メタデータに変更が加わっていないことを確認する。
 2. **v0.1.0 仕上げ**
-   - 実機検証結果をもとに `readme.txt` の対応バージョン・`CHANGELOG.md` を更新し、配布 ZIP 除外ルール（`references/`・`tests/` 等）を確認する。
+   - 実機検証結果をもとに `readme.txt` の対応バージョン（`Requires at least` / `Tested up to` / `Requires PHP`）・`CHANGELOG.md` を更新し、GitHub 公開・v0.1.0 リリース準備を整える。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）
 

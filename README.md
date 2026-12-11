@@ -5,7 +5,7 @@
 
 > [!IMPORTANT]
 > **現在の開発状況 / Development Status**  
-> `0.1.0` のコア機能（`wp_calculate_image_srcset` による `srcset` 候補の最適化）を実装済みですが、PHP 環境での構文確認および WordPress 実機での動作検証は**まだ完了していません**。本番サイトへの導入は検証完了後に行ってください。
+> `0.1.0` のコア機能（`wp_calculate_image_srcset` による `srcset` 候補の最適化）の実装および PHP 8.3 での構文確認・単体テスト（12 件）は通過済みですが、WordPress 実機での結合確認は**まだ完了していません**。本番サイトへの導入は実機検証完了後に行ってください。
 
 ---
 
@@ -111,7 +111,7 @@ WordPress responsive images (`srcset`) let browsers choose candidates based on v
 
 ### Current Status & Features
 
-- **Implemented for v0.1.0 (pending PHP syntax check and WordPress runtime verification):**
+- **Implemented for v0.1.0 (PHP 8.3 syntax checks & 12 unit tests passed; pending WordPress runtime verification):**
   - Filtering inefficient resized image candidates via `wp_calculate_image_srcset` (handles both original-vs-subsize and subsize-vs-subsize file size inversions)
   - Format-agnostic width and file-size comparison across JPEG, PNG, WebP, AVIF, etc.
   - Non-destructive support for existing images using attachment `filesize` metadata with cached `wp_filesize()` fallback
