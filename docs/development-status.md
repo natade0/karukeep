@@ -42,22 +42,23 @@
   - [includes/srcset.php](../includes/srcset.php) を新規作成（純粋比較関数 `karukeep_filter_srcset_candidates()`、`karukeep_resolve_filesize()`、`karukeep_extract_basename_from_url()`、`karukeep_build_metadata_file_info()`、`karukeep_filter_image_srcset()`）
   - [karukeep.php](../karukeep.php) から `includes/srcset.php` を読み込み、`wp_calculate_image_srcset`（優先度 `20`）へフック登録
   - 不要になった `includes/.gitkeep` を削除し、`docs/design.md`・`README.md`・`CHANGELOG.md` の整合性を更新
+- 外部依存なしの単体テストスクリプトを整備（PHP CLI 不在のため実行は未実施）
+  - [tests/test-srcset.php](../tests/test-srcset.php) を新規作成（12 ケース：実例再現、縮小同士の逆転、同容量、部分欠損、非 `w` 記述子、メタデータ優先、欠損フォールバック＆キャッシュ、CDN 保護、日本語ファイル名・クエリ文字列・`-scaled`、オフロード不在時）
+  - [tests/README.md](../tests/README.md) に実行コマンドを追記
 
 ## 3. 未完了の作業
 
-- PHP 実行環境での構文チェック（`php -l karukeep.php` / `php -l includes/srcset.php`）および単体テスト実行
+- PHP 実行環境での構文チェック（`php -l karukeep.php` / `php -l includes/srcset.php` / `php -l tests/test-srcset.php`）および単体テスト実行（`php tests/test-srcset.php`）
   - **状況**: 現在の作業環境に `php` コマンドが存在しないため**未実施**。
-- 単体試験スクリプト（`tests/`）の作成と実行
 - WordPress 実機環境（Local / WordPress Playground / テスト用 WP 等）での結合・動作確認
 - 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
 
 ## 4. 次に行う作業
 
-1. **単体試験の作成（`tests/`）**
-   - 外部ライブラリなしで実行できる軽量な PHP テストスクリプト（元画像逆転、縮小画像同士の逆転、同容量 `>=`、一部容量不明、`x` 記述子混在、フォールバック＆キャッシュ等）を `tests/` に整備する。
-2. **検証環境の準備とテスト・実機確認（Phase 3）**
-   - PHP CLI（`php -l` および単体テスト実行）と WordPress 検証環境（Local / WordPress Playground / テストサイト等）を用意し、実画像セット（WebP / JPEG / PNG / AVIF、切り抜き、`-scaled` 画像、過去記事）で動作確認を行う。
-3. **v0.1.0 仕上げ**
+1. **検証環境の準備とテスト・実機確認（Phase 3）**
+   - PHP CLI で構文チェックおよび `php tests/test-srcset.php` を実行し、結果を本ファイルへ記録する。
+   - WordPress 検証環境（Local / WordPress Playground / テストサイト等）を用意し、実画像セット（WebP / JPEG / PNG / AVIF、切り抜き、`-scaled` 画像、過去記事）で `srcset` 出力とプラグイン無効化復帰を確認する。
+2. **v0.1.0 仕上げ**
    - 実機検証結果をもとに `readme.txt` の対応バージョン・`CHANGELOG.md` を更新し、配布 ZIP 除外ルール（`references/`・`tests/` 等）を確認する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）

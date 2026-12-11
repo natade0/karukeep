@@ -4,8 +4,21 @@
 
 ## 初期段階の方針
 
-- 初期整備段階では、テストフレームワークや外部テストライブラリなどの依存関係は導入していません。
-- 機能設計が固まった段階で、必要最小限の検証手段（PHP 単体試験および WordPress 結合試験）を選定します。
+- テストフレームワークや外部テストライブラリなどの依存関係は導入せず、標準 PHP CLI のみで実行できる軽量なテストスクリプトを採用しています。
+- WordPress 実機との結合確認は、Local / WordPress Playground / テスト用 WordPress 環境にて実施します。
+
+## 単体テストの実行方法
+
+PHP CLI が利用可能な環境で、リポジトリルートから以下を実行します。
+
+```bash
+php -l karukeep.php
+php -l includes/srcset.php
+php -l tests/test-srcset.php
+php tests/test-srcset.php
+```
+
+すべてのテストが成功すると終了コード `0`、失敗がある場合は `1` を返します。
 
 ## 想定する検証対象
 
