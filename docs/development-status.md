@@ -4,7 +4,7 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: 初期整備（Phase 0: プロジェクト基盤構築）完了
+- **フェーズ**: Phase 1（設計詳細化フェーズ）— 初期整備および v0.1.0 MVP 大方針の合意完了
 - **現在バージョン**: `0.1.0`（開発中・画像配信最適化機能は未実装）
 - **最終更新日**: 2026-12-11
 
@@ -28,6 +28,12 @@
   - [references/mishou_remove_larger_webp_subsizes.php](../references/mishou_remove_larger_webp_subsizes.php)（原文そのまま保管）
   - [references/README.md](../references/README.md)（由来・処理概要・課題・利用方針の整理）
   - `AGENTS.md` / `docs/specification.md` / `docs/design.md` へ参考実装の参照・取り扱いルールを追記
+- 初回コミット作成（`8700896`）および「1作業ごとに必ずコミットする」ルールを `AGENTS.md` へ明記
+- プロジェクトのゴールおよび v0.1.0（MVP）の大方針を合意し、`docs/specification.md`・`docs/design.md` へ反映
+  - ゴール：作者自身の WordPress サイトでの実用および GitHub でのオープンソース公開（公式ディレクトリ品質も意識して維持）
+  - v0.1.0 範囲：`wp_calculate_image_srcset` による `srcset` 最適化に集中（`src` 置換等は v0.2.0 以降で検討）
+  - 容量取得：`filesize` メタデータ優先、欠損時のみ `wp_filesize()` フォールバック＋同一リクエスト内メモリキャッシュ
+  - 管理画面：v0.1.0 では設定画面なし（ゼロコンフィグ）
 
 ## 3. 未完了の作業
 
@@ -47,14 +53,12 @@
 2. **WordPress コア実装と Trac チケットの調査（Step 2）**
    - `wp_calculate_image_srcset()`、`wp_image_matches_ratio()`、添付ファイルメタデータの `filesize` 仕様（WordPress 6.0 以降を含む）を確認する。
    - Trac #57781 / #36477 / #61597 の詳細を確認し、`docs/design.md` に一次情報として反映する。
-3. **MVP 設計の確定（Step 3）**
-   - 最初の動く形（MVP / `0.1.0`）として `wp_calculate_image_srcset` フィルターによる `srcset` 候補最適化に絞るか合意する。
-   - 以下の優先論点 5 点を決定し、`docs/specification.md` と `docs/design.md` を更新する。
-     1. 比較アルゴリズム（解像度降順での単調性判定、同容量時 `>=` / `>` の扱い）
-     2. 容量取得とメタデータ欠損時のフォールバック方針（`filesize` メタ優先・欠損時の扱い）
-     3. `-scaled` 画像と `original_image` の比較基準
-     4. MIME タイプ混在時および切り抜き画像の扱い
-     5. 記事本文の直接 `src` 属性を MVP に含めるか次期版に回すか
+3. **v0.1.0 詳細設計の確定（Step 3）**
+   - 残る詳細論点を決定し、`docs/specification.md` と `docs/design.md` を更新する。
+     1. 比較アルゴリズムの境界条件（幅 vs 面積、同容量時 `>=` / `>` の扱い、一部候補のみ容量不明時の扱い）
+     2. `-scaled` 画像と `original_image` の比較基準、および `$sources` と `$image_meta` の対応付け方法
+     3. `srcset` 候補が 1 件以下になった場合の WordPress コア挙動と安全策
+     4. MIME タイプ混在時および切り抜き画像の扱い、フック優先度
    - 対応 WordPress / PHP の最小バージョンを確定する。
 4. **コアロジック実装と単体試験（Step 4）**
    - WordPress 非依存の純粋な比較関数を `includes/` に切り出し、`tests/` で境界値テストを行う。
@@ -64,15 +68,16 @@
 
 ## 5. 未解決の技術的課題
 
-詳細は [docs/design.md](./design.md) を参照。主な未解決課題は以下の通り。
+詳細は [docs/design.md](./design.md) を参照。v0.1.0 実装に向けて残る主な未解決課題は以下の通り。
 
-- `wp_calculate_image_srcset` のみで十分か、`src` 属性（記事本文中の直接指定 URL）への対応を含めるか
-- 添付ファイルメタデータに `filesize` が存在しない既存画像に対するフォールバック方針（ディスク I/O コストおよびオフロード環境との兼ね合い）
-- `-scaled` 画像と `original_image` が存在する場合の比較基準の定義
-- ハードクロップ画像・アスペクト比が異なる画像の扱い
+- 比較アルゴリズムの境界条件（`>=` か `>` か、一部候補のみ容量不明時の扱い）
+- `srcset` 候補が 1 件以下になった際の WordPress コア挙動と整合性
+- `-scaled` 画像と `original_image` が存在する場合の比較基準、および `$sources` と `$image_meta` の対応付け方法
+- ハードクロップ画像・アスペクト比が異なる画像のエッジケース
 - 同一添付ファイル内で複数フォーマット（JPEG / WebP / AVIF 等）が混在する場合の比較可否
 - キャッシュプラグイン・画像変換プラグイン・CDN 系プラグインとの共存とフック優先度
 - WordPress / PHP の最小対応バージョン決定
+- （v0.2.0 以降検討）記事本文に直接記載された `src` 属性や `image_downsize` の扱い
 
 ## 6. 実装時に注意する事項
 
