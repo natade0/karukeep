@@ -1,11 +1,11 @@
-﻿<#
+<#
 .SYNOPSIS
-    KaruKeep の WordPress 配布用 ZIP（dist/karukeep.zip）を作成する。
+    Builds the distributable WordPress plugin archive (dist/karukeep.zip).
 
 .DESCRIPTION
-    許可リスト方式で必要なプラグインファイルのみを収集し、
-    Linux / FreeBSD サーバーでも正しく展開できるよう POSIX 形式の `/` 区切りで ZIP 化する。
-    references/、tests/、docs/、scripts/ などの開発用ファイルは含めない。
+    Packages allowlisted plugin files with POSIX forward-slash entry paths so
+    the archive extracts cleanly on Linux and FreeBSD servers. Development
+    directories such as references/, tests/, docs/, and scripts/ are excluded.
 #>
 
 Set-StrictMode -Version Latest
