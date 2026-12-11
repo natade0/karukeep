@@ -50,12 +50,14 @@
   - `php -l includes/srcset.php`：エラーなし
   - `php -l tests/test-srcset.php`：エラーなし
   - `php tests/test-srcset.php`：`12 passed, 0 failed`（警告・エラーなし）
+- 配布用 ZIP 生成スクリプトを追加し動作確認を完了
+  - [scripts/build-zip.bat](../scripts/build-zip.bat) / [scripts/build-zip.ps1](../scripts/build-zip.ps1)（許可リスト方式・`/` パス区切り・`dist/karukeep.zip` 生成）
+  - `.\scripts\build-zip.bat` 実行により `dist/karukeep.zip` 生成と収録エントリを確認済み
 
 ## 3. 未完了の作業
 
 - WordPress 実機環境（テスト用 WordPress / WordPress Playground / Local 等）での結合・動作確認
 - 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
-- 配布用 ZIP 作成手順（`references/`・`tests/` 等の除外）の整理
 
 ## 4. 次に行う作業
 
