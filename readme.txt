@@ -49,6 +49,10 @@ Yes. Deactivating KaruKeep immediately restores standard WordPress behavior (cle
 
 Yes. Because KaruKeep filters `srcset` dynamically when pages are rendered, it applies automatically to existing images as well.
 
+= Why do some images show slight aliasing (jaggies or moire) when displayed smaller? =
+
+When KaruKeep excludes heavier intermediate sizes, browsers may downscale a higher-resolution original image directly to a much smaller display size. Because browsers perform fast downscaling without strong server-side low-pass filtering, fine lines, charts, or text can sometimes show aliasing. This is a trade-off for keeping transfer sizes small; deactivating the plugin immediately restores default WordPress behavior if you prefer server-resampled thumbnails.
+
 == Changelog ==
 
 = 0.1.0 =

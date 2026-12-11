@@ -68,6 +68,12 @@ KaruKeep は、この課題に対する以前の試み（WebP 縮小画像の容
 
 Windows 環境では `scripts/build-zip.bat` を実行すると、`references/` や `tests/` などの開発用ファイルを除いた WordPress 導入用 ZIP（`dist/karukeep.zip`）が生成されます。WordPress 管理画面の「プラグイン → 新規プラグインを追加 → プラグインのアップロード」から導入できます。
 
+### 注意点（通信量と縮小表示画質のトレードオフ）
+
+- 元画像よりファイル容量が大きい中間サイズを `srcset` から除外した結果、**高解像度の元画像をブラウザ側で大きく縮小表示する**（例：幅 1672px の画像を幅 500px の枠に表示する等）ケースが発生します。
+- ブラウザの縮小処理はサーバー側リサイズ（ローパスフィルタ付き縮小）と異なり高速描画を優先するため、**細い線・文字・グラフ・表などを含む画像ではエイリアシング歪み（ジャギーやモアレ）が目立つ場合**があります。
+- これはファイル容量削減を優先する仕様上のトレードオフです。表示品質が気になる場合は、プラグインを無効化（および必要に応じてページキャッシュを削除）することで直ちに WordPress 標準の配信へ戻せます。
+
 設計上の検討事項や開発状況の詳細は以下を参照してください。
 
 - [仕様書（docs/specification.md）](./docs/specification.md)
@@ -123,6 +129,13 @@ WordPress responsive images (`srcset`) let browsers choose candidates based on v
   - Zero-configuration activation and immediate reversibility on deactivation
 - **Under consideration for v0.2.0+ (not yet implemented):**
   - Handling direct `<img src="...">` URLs or `image_downsize` if needed after real-world testing
+  - Optional tolerance/threshold strategies to balance file size reduction with downscaling visual quality
+
+### Notes & Trade-offs
+
+- When larger intermediate sub-sizes are excluded from `srcset`, browsers may end up downscaling a higher-resolution original image directly to fit a smaller display box (e.g., displaying a `1672px` original in a `500px` slot).
+- Because browser downscaling prioritizes rendering speed over server-side low-pass filtered resampling, **aliasing artifacts (jaggies or moiré) can become noticeable on images with fine lines, charts, or small text**.
+- This is an inherent trade-off between transfer size and downscaling smoothness. Deactivating the plugin (and clearing page cache if used) immediately restores WordPress default image delivery.
 
 ---
 
