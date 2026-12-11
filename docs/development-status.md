@@ -4,8 +4,8 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: Phase 3（検証フェーズ）— PHP 構文確認・単体テスト通過済み、WordPress 実機結合検証待ち
-- **現在バージョン**: `0.1.0`（開発中・WordPress 実機検証前）
+- **フェーズ**: v0.1.0 実装・基本実機検証完了（GitHub 公開・v0.1.0 リリース可能状態）
+- **現在バージョン**: `0.1.0`
 - **最終更新日**: 2026-12-11
 
 ## 2. 完了した作業
@@ -53,21 +53,26 @@
 - 配布用 ZIP 生成スクリプトを追加し動作確認を完了
   - [scripts/build-zip.bat](../scripts/build-zip.bat) / [scripts/build-zip.ps1](../scripts/build-zip.ps1)（許可リスト方式・`/` パス区切り・`dist/karukeep.zip` 生成）
   - `.\scripts\build-zip.bat` 実行により `dist/karukeep.zip` 生成と収録エントリを確認済み
+- WordPress 7.2 実機環境（PHP 8.3.37）にて結合・動作確認を実施
+  - `dist/karukeep.zip` を管理画面からアップロード・有効化して正常動作を確認
+  - 既存記事（`2026/08` の WebP 画像）にて、元画像（`1672w`）より大容量の縮小候補 5 件（`1536w` / `1024w` / `768w` / `752w` / `640w`）が `srcset` から自動除外され、元画像 `1672w` と軽量候補 `320w`・`240w` のみが残ることを確認
+  - プラグイン無効化時に元の `srcset` 出力へ即座に戻る（非破壊・可逆性）ことを確認
+- 検証結果を `karukeep.php`・`readme.txt`・`README.md`・`CHANGELOG.md`・`docs/specification.md`・`docs/design.md` へ反映
 
-## 3. 未完了の作業
+## 3. 未完了の作業（任意・継続確認事項）
 
-- WordPress 実機環境（テスト用 WordPress / WordPress Playground / Local 等）での結合・動作確認
-- 実機確認後の対応 WordPress / PHP バージョン確定と `readme.txt` / `CHANGELOG.md` への反映
+- 追加の実機バリエーション確認（新規アップロード画像、JPEG / PNG / AVIF、`-scaled` 画像、切り抜き画像、他画像最適化プラグイン併用時など）
+- WordPress 6.0〜7.1 および PHP 7.4〜8.2 の旧バージョン環境での個別検証（未実施）
+- GitHub リモートへのプッシュおよび `v0.1.0` タグ・リリース作成（ユーザー判断・明示指示後に実施）
 
 ## 4. 次に行う作業
 
-1. **WordPress 実機での結合確認（Phase 3）**
-   - 検証用の WordPress 環境へ KaruKeep（`karukeep.php`、`includes/`、`languages/`、`LICENSE`、`readme.txt`）を導入する。
-   - 実画像セット（元画像より縮小画像が大きくなる WebP / PNG / JPEG / AVIF、切り抜き画像、`-scaled` 画像、既存記事）で出力 HTML の `<img srcset="...">` を確認する。
-   - プラグインを無効化した際に WordPress 標準の `srcset` へ即座に戻ることを確認する。
-   - 既存記事の本文・画像ファイル・DB メタデータに変更が加わっていないことを確認する。
-2. **v0.1.0 仕上げ**
-   - 実機検証結果をもとに `readme.txt` の対応バージョン（`Requires at least` / `Tested up to` / `Requires PHP`）・`CHANGELOG.md` を更新し、GitHub 公開・v0.1.0 リリース準備を整える。
+1. **GitHub へのプッシュ・v0.1.0 リリース（ユーザー指示時）**
+   - リポジトリの履歴を GitHub へプッシュし、必要に応じて `v0.1.0` タグと配布用 ZIP（`dist/karukeep.zip`）を公開する。
+2. **実運用での観察と追加検証**
+   - 実運用しながら新規アップロード画像（WebP 以外の JPEG / PNG / AVIF を含む）やキャッシュ環境での挙動を観察し、不具合や改善要望があれば記録する。
+3. **v0.2.0 以降の検討（必要になった場合）**
+   - `src` 属性が重い縮小画像かつ絞り込み後に残候補が 1 件のみになるケースへの対応（`wp_content_img_tag` 等）や、開発者向けカスタムフィルター・多言語翻訳ファイル（`.pot` / `.po` / `.mo`）の要否を検討する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）
 

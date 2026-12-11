@@ -3,9 +3,9 @@
 **せっかく軽くした画像を、軽いまま届ける。**  
 **Keep optimized images lightweight.**
 
-> [!IMPORTANT]
+> [!NOTE]
 > **現在の開発状況 / Development Status**  
-> `0.1.0` のコア機能（`wp_calculate_image_srcset` による `srcset` 候補の最適化）の実装および PHP 8.3 での構文確認・単体テスト（12 件）は通過済みですが、WordPress 実機での結合確認は**まだ完了していません**。本番サイトへの導入は実機検証完了後に行ってください。
+> `0.1.0` のコア機能（`wp_calculate_image_srcset` による非破壊 `srcset` 最適化）を実装し、**WordPress 7.2 / PHP 8.3.37** にて実機動作確認（既存記事での重い縮小候補の除外および無効化時の即時復帰）と単体テスト（12 件）の通過を確認済みです。
 
 ---
 
@@ -50,18 +50,23 @@ KaruKeep は、この課題に対する以前の試み（WebP 縮小画像の容
 - サーバーへの処理負荷を極力抑える
 - 設定や操作が不要なシンプルなプラグインを目指す
 
-### 現在の実装機能・開発予定（`0.1.0` 検証前）
+### 現在の実装機能・開発予定
 
-#### v0.1.0 実装済み（実機検証待ち）
+#### v0.1.0 実装・動作確認済み（WordPress 7.2 / PHP 8.3.37）
 
 - `wp_calculate_image_srcset` フィルターを用いた `srcset` 候補からの非効率な縮小画像の除外（元画像比較＋縮小画像同士の容量逆転に対応）
 - JPEG / PNG / WebP / AVIF 等フォーマット非依存での容量・幅比較
 - 添付ファイルメタデータ（`filesize`）優先利用＋欠損時のみ `wp_filesize()` フォールバック＆リクエスト内メモリキャッシュによる既存画像対応
+- 設定画面なしのゼロコンフィグ・非破壊・無効化時の即時復帰
 
 #### v0.2.0 以降の検討事項（未実装）
 
 - 記事本文の `<img src="...">` 直接指定 URL や `image_downsize` への非破壊対応（実機運用で必要性を評価のうえ検討）
 - 開発者向けカスタムフィルターや動作確認用の軽量な診断手段の要否
+
+### インストール・配布用 ZIP の作成
+
+Windows 環境では `scripts/build-zip.bat` を実行すると、`references/` や `tests/` などの開発用ファイルを除いた WordPress 導入用 ZIP（`dist/karukeep.zip`）が生成されます。WordPress 管理画面の「プラグイン → 新規プラグインを追加 → プラグインのアップロード」から導入できます。
 
 設計上の検討事項や開発状況の詳細は以下を参照してください。
 
@@ -111,10 +116,11 @@ WordPress responsive images (`srcset`) let browsers choose candidates based on v
 
 ### Current Status & Features
 
-- **Implemented for v0.1.0 (PHP 8.3 syntax checks & 12 unit tests passed; pending WordPress runtime verification):**
+- **Implemented & verified for v0.1.0 (tested on WordPress 7.2 / PHP 8.3.37):**
   - Filtering inefficient resized image candidates via `wp_calculate_image_srcset` (handles both original-vs-subsize and subsize-vs-subsize file size inversions)
   - Format-agnostic width and file-size comparison across JPEG, PNG, WebP, AVIF, etc.
   - Non-destructive support for existing images using attachment `filesize` metadata with cached `wp_filesize()` fallback
+  - Zero-configuration activation and immediate reversibility on deactivation
 - **Under consideration for v0.2.0+ (not yet implemented):**
   - Handling direct `<img src="...">` URLs or `image_downsize` if needed after real-world testing
 

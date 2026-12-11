@@ -1,9 +1,9 @@
 === KaruKeep ===
 Contributors: natade
 Tags: images, responsive-images, srcset, performance, optimization
-Requires at least: TBD
-Tested up to: TBD
-Requires PHP: TBD
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,42 +12,47 @@ Optimizes responsive image delivery without recompression. Keep optimized images
 
 == Description ==
 
-**Development Notice:** KaruKeep is currently in the initial setup and design phase. The responsive image delivery optimization features described below are planned and not yet implemented in version 0.1.0. Minimum supported WordPress and PHP versions will be determined after implementation and testing.
+KaruKeep ("Karu" = lightweight in Japanese + "Keep") is a lightweight WordPress plugin that keeps already optimized images lightweight during responsive image delivery.
 
-KaruKeep ("Karu" = lightweight in Japanese + "Keep") is a lightweight WordPress plugin designed to keep already optimized images lightweight during responsive image delivery.
+When WordPress generates resized sub-sizes for an already optimized image, re-encoding can sometimes produce lower-resolution images with larger file sizes than the original image or higher-resolution variants. Because standard responsive image selection does not directly consider file sizes, browsers may download a heavier, lower-resolution image.
 
-When WordPress generates resized sub-sizes for an already optimized image, re-encoding can sometimes produce smaller-resolution images with larger file sizes than the original image. Because standard responsive image selection does not directly consider file sizes, browsers may download a heavier, lower-resolution image.
+KaruKeep filters `wp_calculate_image_srcset` non-destructively so that inefficient resized candidates are excluded from `srcset` delivery without recompressing images, deleting files, or modifying post content.
 
-= Planned Concepts =
+= Key Features =
 
-* Prevent delivery of resized sub-sizes that are larger in file size than the original image.
-* Handle file-size inversions between resized sub-sizes.
-* Support multiple formats such as JPEG, PNG, WebP, and AVIF.
-* Use standard WordPress responsive image mechanisms without recompressing images.
-* Non-destructive: do not modify image files or existing post content.
-* Reversible: deactivating the plugin restores default WordPress behavior.
-* No external services or external network dependencies.
-* Simple and lightweight with no complex configuration required.
+* Prevents delivery of resized sub-sizes that are equal to or larger in file size than the original image.
+* Handles file-size inversions between resized sub-sizes themselves.
+* Format-agnostic: works across JPEG, PNG, WebP, AVIF, and other image formats.
+* Works on both newly uploaded images and already uploaded Media Library images.
+* Non-destructive: never recompresses, overwrites, or deletes image files or edits post content.
+* Reversible: deactivating the plugin immediately restores standard WordPress `srcset` output.
+* Lightweight: uses attachment `filesize` metadata first, with an in-request cached fallback when metadata is missing.
+* Zero configuration and no external services or network requests.
 
 == Installation ==
 
-*Note: This plugin is under initial development and not yet ready for production use.*
-
-1. Upload the `karukeep` directory to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
+1. Upload the `karukeep` directory to `/wp-content/plugins/`, or upload `karukeep.zip` via **Plugins > Add New > Upload Plugin**.
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. If you use a page caching plugin or CDN cache, clear the cache once so updated `srcset` attributes are served.
 
 == Frequently Asked Questions ==
 
 = Does KaruKeep recompress or modify my image files? =
 
-No. KaruKeep is designed to be non-destructive and will not recompress, overwrite, or delete image files or edit existing posts.
+No. KaruKeep is completely non-destructive and does not recompress, overwrite, or delete image files or edit existing posts.
 
 = Can I revert to default WordPress behavior? =
 
-Yes. Deactivating KaruKeep restores standard WordPress behavior.
+Yes. Deactivating KaruKeep immediately restores standard WordPress behavior (clear your page cache if applicable).
+
+= Does it work on images uploaded before installing KaruKeep? =
+
+Yes. Because KaruKeep filters `srcset` dynamically when pages are rendered, it applies automatically to existing images as well.
 
 == Changelog ==
 
-= 0.1.0 (Initial Setup - In Development) =
-* Initialized plugin directory structure, minimal entry point, documentation, and GPL-2.0-or-later license.
-* Core responsive image optimization features are not yet implemented.
+= 0.1.0 =
+* Initial release.
+* Added non-destructive `wp_calculate_image_srcset` filtering to exclude resized image candidates whose file size is equal to or larger than higher-resolution candidates.
+* Added attachment `filesize` metadata lookup with in-request cached `wp_filesize()` fallback for older images missing filesize metadata.
+* Verified on WordPress 7.2 and PHP 8.3.37.

@@ -135,10 +135,11 @@ WordPress コアの `wp_calculate_image_srcset()` の処理を確認した結果
 ### 2.13 WordPress および PHP の対応バージョン
 
 - **一次調査結果**: 添付ファイルメタデータへの `filesize` 自動保存および `wp_filesize()` は **WordPress 6.0** で導入されたことを確認した。
-- **ターゲットバージョン案（実機検証後に確定）**:
-  - **WordPress**: `6.0` 以上（`Requires at least: 6.0` 候補）
-  - **PHP**: `7.4` 以上（`Requires PHP: 7.4` 候補、PHP 8.x 互換）
-- 実際の `readme.txt`・プラグインヘッダーへの確定記載は、実機検証を実施した後に反映する。
+- **v0.1.0 対応バージョン要件**:
+  - **Requires at least**: WordPress `6.0`
+  - **Tested up to**: WordPress `7.2`（実機検証済み）
+  - **Requires PHP**: `7.4`（PHP `8.3.37` にて構文確認・単体テスト・実機検証済み）
+- `readme.txt` および `karukeep.php` プラグインヘッダーへ反映済み（WordPress 6.0〜7.1 および PHP 7.4〜8.2 での個別実機検証は今後必要に応じて実施）。
 
 ### 2.14 v0.1.0 実装モジュール構成
 
