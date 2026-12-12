@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name: KaruKeep
- * Plugin URI: https://github.com/natade0/karukeep
  * Description: Optimizes responsive image delivery without recompression.
  * Version: 1.0.0
  * Requires at least: 6.0

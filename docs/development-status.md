@@ -59,7 +59,7 @@
   - プラグイン無効化時に元の `srcset` 出力へ即座に戻る（非破壊・可逆性）ことを確認
   - 実機確認での気づき（高解像度の元画像をブラウザ側で大きく縮小表示した際のエイリアシング歪み）を注意点・トレードオフとして `README.md`・`readme.txt`・`docs/design.md` へ明記
 - 検証結果を `karukeep.php`・`readme.txt`・`README.md`・`CHANGELOG.md`・`docs/specification.md`・`docs/design.md` へ反映
-- GitHub リポジトリ（`https://github.com/natade0/karukeep`）を Public 化し、`karukeep.php` に `Plugin URI` および `Author URI` を追記（WordPress.org 公開準備中）
+- GitHub リポジトリ（`https://github.com/natade0/karukeep`）を Public 化し、`karukeep.php` に `Author URI` を追記（`Plugin URI` は WordPress.org 標準の「詳細を表示」と重複させないため省略）
 - WordPress.org アカウント `natade` を作成し、初回公開版としてバージョンを `1.0.0` へ統一（`karukeep.php`・`includes/srcset.php`・`readme.txt`・`CHANGELOG.md`・`README.md`・`docs/`）
 
 ## 3. 未完了の作業
