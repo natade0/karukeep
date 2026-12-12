@@ -61,24 +61,22 @@
 - 検証結果を `karukeep.php`・`readme.txt`・`README.md`・`CHANGELOG.md`・`docs/specification.md`・`docs/design.md` へ反映
 - GitHub リポジトリ（`https://github.com/natade0/karukeep`）を Public 化し、`karukeep.php` に `Author URI` を追記（`Plugin URI` は WordPress.org 標準の「詳細を表示」と重複させないため省略）
 - WordPress.org アカウント `natade` を作成し、初回公開版としてバージョンを `1.0.0` へ統一（`karukeep.php`・`includes/srcset.php`・`readme.txt`・`CHANGELOG.md`・`README.md`・`docs/`）
+- WordPress.org 公開前チェックを通過
+  - 公式ツール **Plugin Check (PCP)** にて全 5 カテゴリー（一般・プラグインリポジトリ・セキュリティ・パフォーマンス・アクセシビリティ）を実行し、エラー・警告 0 件を確認
+  - 公式 **Readme Validator** にて `readme.txt` を検証し、エラー・警告 0 件（任意項目 3 件の通知のみ）を確認
 
 ## 3. 未完了の作業
 
-- WordPress 管理画面での公式ツール **Plugin Check (PCP)** 実行およびエラー・警告確認
-- WordPress.org 公式 **Readme Validator** による `readme.txt` 構文確認
 - WordPress.org（Add Your Plugin）への `dist/karukeep.zip` 審査申請および承認後の SVN リリース
 - 追加の実機バリエーション確認（新規アップロード画像、JPEG / PNG / AVIF、`-scaled` 画像、切り抜き画像、他画像最適化プラグイン併用時など）
 - WordPress 6.0〜7.1 および PHP 7.4〜8.2 の旧バージョン環境での個別検証（未実施）
 
 ## 4. 次に行う作業
 
-1. **WordPress.org 公開前チェック（Plugin Check / Readme Validator）**
-   - WordPress 管理画面で Plugin Check (PCP) を実行し、指摘事項があれば修正する。
-   - Readme Validator で `readme.txt` の構文チェックを行う。
-2. **WordPress.org への審査申請と SVN リリース**
-   - 最新の `dist/karukeep.zip` を Add Your Plugin から提出する。
-   - 承認後、SVN リポジトリの `trunk/` と `tags/1.0.0/` へコミットして公開する（必要に応じて `assets/` のアイコン・バナーも検討）。
-3. **実運用での観察と v1.1.0 以降の検討**
+1. **WordPress.org への審査申請と SVN リリース**
+   - 最新の `dist/karukeep.zip` を Add Your Plugin（https://wordpress.org/plugins/developers/add/）から提出する。
+   - 承認後、SVN リポジトリの `trunk/` と `tags/1.0.0/` へコミットして公開する（必要に応じて `assets/` のアイコン・バナーや translate.wordpress.org での日本語訳登録も検討）。
+2. **実運用での観察と v1.1.0 以降の検討**
    - 実運用しながら新規アップロード画像（JPEG / PNG / AVIF を含む）やキャッシュ環境での挙動を観察し、必要に応じて `src` 置換・エイリアシング緩和しきい値・カスタムフィルター・翻訳ファイルを検討する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）
