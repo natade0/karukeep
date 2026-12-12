@@ -3,7 +3,7 @@
  * Plugin Name: KaruKeep
  * Plugin URI: https://github.com/natade0/karukeep
  * Description: Optimizes responsive image delivery without recompression.
- * Version: 0.1.0
+ * Version: 1.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: natade
@@ -24,7 +24,7 @@ if ( ! defined( 'KARUKEEP_VERSION' ) ) {
 	/**
 	 * プラグインのバージョン番号。
 	 */
-	define( 'KARUKEEP_VERSION', '0.1.0' );
+	define( 'KARUKEEP_VERSION', '1.0.0' );
 }
 
 if ( ! defined( 'KARUKEEP_PLUGIN_FILE' ) ) {

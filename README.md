@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > **現在の開発状況 / Development Status**  
-> `0.1.0` のコア機能（`wp_calculate_image_srcset` による非破壊 `srcset` 最適化）を実装し、**WordPress 7.2 / PHP 8.3.37** にて実機動作確認（既存記事での重い縮小候補の除外および無効化時の即時復帰）と単体テスト（12 件）の通過を確認済みです。
+> `1.0.0` のコア機能（`wp_calculate_image_srcset` による非破壊 `srcset` 最適化）を実装し、**WordPress 7.2 / PHP 8.3.37** にて実機動作確認（既存記事での重い縮小候補の除外および無効化時の即時復帰）と単体テスト（12 件）の通過を確認済みです。
 
 ---
 
@@ -52,14 +52,14 @@ KaruKeep は、この課題に対する以前の試み（WebP 縮小画像の容
 
 ### 現在の実装機能・開発予定
 
-#### v0.1.0 実装・動作確認済み（WordPress 7.2 / PHP 8.3.37）
+#### v1.0.0 実装・動作確認済み（WordPress 7.2 / PHP 8.3.37）
 
 - `wp_calculate_image_srcset` フィルターを用いた `srcset` 候補からの非効率な縮小画像の除外（元画像比較＋縮小画像同士の容量逆転に対応）
 - JPEG / PNG / WebP / AVIF 等フォーマット非依存での容量・幅比較
 - 添付ファイルメタデータ（`filesize`）優先利用＋欠損時のみ `wp_filesize()` フォールバック＆リクエスト内メモリキャッシュによる既存画像対応
 - 設定画面なしのゼロコンフィグ・非破壊・無効化時の即時復帰
 
-#### v0.2.0 以降の検討事項（未実装）
+#### v1.1.0 以降の検討事項（未実装）
 
 - 記事本文の `<img src="...">` 直接指定 URL や `image_downsize` への非破壊対応（実機運用で必要性を評価のうえ検討）
 - 開発者向けカスタムフィルターや動作確認用の軽量な診断手段の要否
@@ -122,12 +122,12 @@ WordPress responsive images (`srcset`) let browsers choose candidates based on v
 
 ### Current Status & Features
 
-- **Implemented & verified for v0.1.0 (tested on WordPress 7.2 / PHP 8.3.37):**
+- **Implemented & verified for v1.0.0 (tested on WordPress 7.2 / PHP 8.3.37):**
   - Filtering inefficient resized image candidates via `wp_calculate_image_srcset` (handles both original-vs-subsize and subsize-vs-subsize file size inversions)
   - Format-agnostic width and file-size comparison across JPEG, PNG, WebP, AVIF, etc.
   - Non-destructive support for existing images using attachment `filesize` metadata with cached `wp_filesize()` fallback
   - Zero-configuration activation and immediate reversibility on deactivation
-- **Under consideration for v0.2.0+ (not yet implemented):**
+- **Under consideration for v1.1.0+ (not yet implemented):**
   - Handling direct `<img src="...">` URLs or `image_downsize` if needed after real-world testing
   - Optional tolerance/threshold strategies to balance file size reduction with downscaling visual quality
 

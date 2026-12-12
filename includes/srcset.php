@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 幅（`w` 記述子）の降順に走査し、より高解像度な候補の最小ファイル容量以上となる
  * 低解像度候補を除外する。容量が不明な候補および `w` 以外の記述子は安全のため維持する。
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param array $sources         WordPress の srcset 候補配列。
  * @param array $filesize_by_key `$sources` の各キーに対応するファイル容量（バイト）の連想配列。
@@ -95,7 +95,7 @@ function karukeep_filter_srcset_candidates( array $sources, array $filesize_by_k
  *
  * 同一リクエスト内での重複したファイルシステム参照を抑えるため、結果を静的配列へ保持する。
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param string $file_path ファイルの絶対パス。
  * @param bool   $reset     キャッシュを初期化するか（テスト用）。
@@ -135,7 +135,7 @@ function karukeep_resolve_filesize( $file_path, $reset = false ) {
  *
  * クエリ文字列やフラグメントを除いたパス部分からファイル名を取得する。
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param string $url 画像 URL。
  * @return string ファイルベース名。抽出できない場合は空文字。
@@ -160,7 +160,7 @@ function karukeep_extract_basename_from_url( $url ) {
  * フルサイズ（`-scaled` を含む `$image_meta['file']`）および各縮小サイズについて、
  * 既知ファイル一覧とメタデータ内の `filesize`（正の整数のみ）を抽出する。
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param array $image_meta `wp_get_attachment_metadata()` 形式の画像メタデータ。
  * @return array {
@@ -222,7 +222,7 @@ function karukeep_build_metadata_file_info( array $image_meta ) {
  * 添付ファイルメタデータの `filesize` を優先利用し、欠損している既知ファイルのみ
  * `wp_filesize()` へフォールバックして容量逆転した縮小画像を除外する。
  *
- * @since 0.1.0
+ * @since 1.0.0
  *
  * @param array  $sources       srcset 候補配列。
  * @param int[]  $size_array    要求された幅と高さの配列。

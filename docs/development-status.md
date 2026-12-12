@@ -4,9 +4,9 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: v0.1.0 実装・基本実機検証完了（GitHub 公開・v0.1.0 リリース可能状態）
-- **現在バージョン**: `0.1.0`
-- **最終更新日**: 2026-12-11
+- **フェーズ**: v1.0.0 実装・実機基本検証完了 → WordPress.org 公式ディレクトリ申請準備中
+- **現在バージョン**: `1.0.0`
+- **最終更新日**: 2026-12-12
 
 ## 2. 完了した作業
 
@@ -60,21 +60,26 @@
   - 実機確認での気づき（高解像度の元画像をブラウザ側で大きく縮小表示した際のエイリアシング歪み）を注意点・トレードオフとして `README.md`・`readme.txt`・`docs/design.md` へ明記
 - 検証結果を `karukeep.php`・`readme.txt`・`README.md`・`CHANGELOG.md`・`docs/specification.md`・`docs/design.md` へ反映
 - GitHub リポジトリ（`https://github.com/natade0/karukeep`）を Public 化し、`karukeep.php` に `Plugin URI` および `Author URI` を追記（WordPress.org 公開準備中）
+- WordPress.org アカウント `natade` を作成し、初回公開版としてバージョンを `1.0.0` へ統一（`karukeep.php`・`includes/srcset.php`・`readme.txt`・`CHANGELOG.md`・`README.md`・`docs/`）
 
-## 3. 未完了の作業（任意・継続確認事項）
+## 3. 未完了の作業
 
+- WordPress 管理画面での公式ツール **Plugin Check (PCP)** 実行およびエラー・警告確認
+- WordPress.org 公式 **Readme Validator** による `readme.txt` 構文確認
+- WordPress.org（Add Your Plugin）への `dist/karukeep.zip` 審査申請および承認後の SVN リリース
 - 追加の実機バリエーション確認（新規アップロード画像、JPEG / PNG / AVIF、`-scaled` 画像、切り抜き画像、他画像最適化プラグイン併用時など）
 - WordPress 6.0〜7.1 および PHP 7.4〜8.2 の旧バージョン環境での個別検証（未実施）
-- GitHub リモートへのプッシュおよび `v0.1.0` タグ・リリース作成（ユーザー判断・明示指示後に実施）
 
 ## 4. 次に行う作業
 
-1. **GitHub へのプッシュ・v0.1.0 リリース（ユーザー指示時）**
-   - リポジトリの履歴を GitHub へプッシュし、必要に応じて `v0.1.0` タグと配布用 ZIP（`dist/karukeep.zip`）を公開する。
-2. **実運用での観察と追加検証**
-   - 実運用しながら新規アップロード画像（WebP 以外の JPEG / PNG / AVIF を含む）やキャッシュ環境での挙動を観察し、不具合や改善要望があれば記録する。
-3. **v0.2.0 以降の検討（必要になった場合）**
-   - `src` 属性が重い縮小画像かつ絞り込み後に残候補が 1 件のみになるケースへの対応（`wp_content_img_tag` 等）や、開発者向けカスタムフィルター・多言語翻訳ファイル（`.pot` / `.po` / `.mo`）の要否を検討する。
+1. **WordPress.org 公開前チェック（Plugin Check / Readme Validator）**
+   - WordPress 管理画面で Plugin Check (PCP) を実行し、指摘事項があれば修正する。
+   - Readme Validator で `readme.txt` の構文チェックを行う。
+2. **WordPress.org への審査申請と SVN リリース**
+   - 最新の `dist/karukeep.zip` を Add Your Plugin から提出する。
+   - 承認後、SVN リポジトリの `trunk/` と `tags/1.0.0/` へコミットして公開する（必要に応じて `assets/` のアイコン・バナーも検討）。
+3. **実運用での観察と v1.1.0 以降の検討**
+   - 実運用しながら新規アップロード画像（JPEG / PNG / AVIF を含む）やキャッシュ環境での挙動を観察し、必要に応じて `src` 置換・エイリアシング緩和しきい値・カスタムフィルター・翻訳ファイルを検討する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）
 
@@ -82,7 +87,7 @@
   - ブロックエディタ / クラシックエディタ / `wp_get_attachment_image()` / アイキャッチでの `srcset` 出力確認
   - キャッシュプラグイン・`<picture>` 変換系プラグイン・CDN / オフロード系プラグイン併用時の動作確認
   - WordPress / PHP の最終対応バージョン確定（現状ターゲット案：WP 6.0+ / PHP 7.4+）
-- v0.2.0 以降の検討課題：
+- v1.1.0 以降の検討課題：
   - `src` 属性が重い縮小画像かつ絞り込み後に残候補が 1 件のみになるケース（WordPress コアが `srcset` を省略するケース）への対策（`wp_content_img_tag` による `src` 置換等）
   - 高倍率縮小時のエイリアシング歪み緩和に向けた許容しきい値（容量差・縮小倍率）の要否
   - 開発者向けカスタムフィルターや動作確認用の軽量な診断手段の要否
