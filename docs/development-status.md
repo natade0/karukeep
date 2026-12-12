@@ -4,7 +4,7 @@
 
 ## 1. 現在の開発段階
 
-- **フェーズ**: v1.0.0 実装・実機基本検証完了 → WordPress.org 公式ディレクトリ申請準備中
+- **フェーズ**: WordPress.org 公式プラグインディレクトリ審査待ち（v1.0.0 申請完了・自動スキャン Pass）
 - **現在バージョン**: `1.0.0`
 - **最終更新日**: 2026-12-12
 
@@ -64,19 +64,28 @@
 - WordPress.org 公開前チェックを通過
   - 公式ツール **Plugin Check (PCP)** にて全 5 カテゴリー（一般・プラグインリポジトリ・セキュリティ・パフォーマンス・アクセシビリティ）を実行し、エラー・警告 0 件を確認
   - 公式 **Readme Validator** にて `readme.txt` を検証し、エラー・警告 0 件（任意項目 3 件の通知のみ）を確認
+- WordPress.org 公式プラグインディレクトリへ `karukeep.zip`（v1.0.0）を審査申請（2026-12-12）
+  - 割り当てスラッグ：`karukeep`
+  - 自動スキャン（Automated Plugin Scanning）：**Pass**
+  - ステータス：`Awaiting Review`（手動レビュー待ち）
 
 ## 3. 未完了の作業
 
-- WordPress.org（Add Your Plugin）への `dist/karukeep.zip` 審査申請および承認後の SVN リリース
+- WordPress.org プラグインレビューチームによる手動審査の完了待ち（メール通知対応）
+- 承認後の SVN リポジトリ（`trunk/`・`tags/1.0.0/`）へのコミットおよび公開確認
+- （任意）公開ページ用アセット（アイコン・バナー）および `translate.wordpress.org` での日本語訳登録
 - 追加の実機バリエーション確認（新規アップロード画像、JPEG / PNG / AVIF、`-scaled` 画像、切り抜き画像、他画像最適化プラグイン併用時など）
 - WordPress 6.0〜7.1 および PHP 7.4〜8.2 の旧バージョン環境での個別検証（未実施）
 
 ## 4. 次に行う作業
 
-1. **WordPress.org への審査申請と SVN リリース**
-   - 最新の `dist/karukeep.zip` を Add Your Plugin（https://wordpress.org/plugins/developers/add/）から提出する。
-   - 承認後、SVN リポジトリの `trunk/` と `tags/1.0.0/` へコミットして公開する（必要に応じて `assets/` のアイコン・バナーや translate.wordpress.org での日本語訳登録も検討）。
-2. **実運用での観察と v1.1.0 以降の検討**
+1. **WordPress.org 審査メールの待機・対応**
+   - `plugins@wordpress.org` からのメール（件名：`[WordPress Plugin Directory] Review in Progress: KaruKeep` 等）を確認する。
+   - 修正依頼があれば対応して審査ページから更新 ZIP を再提出する。
+2. **承認後の SVN リリース**
+   - 承認メールに案内される SVN リポジトリの `trunk/` と `tags/1.0.0/` へコミットして公開する。
+   - 必要に応じて `assets/`（アイコン・バナー）の追加や `translate.wordpress.org` での日本語訳登録を行う。
+3. **実運用での観察と v1.1.0 以降の検討**
    - 実運用しながら新規アップロード画像（JPEG / PNG / AVIF を含む）やキャッシュ環境での挙動を観察し、必要に応じて `src` 置換・エイリアシング緩和しきい値・カスタムフィルター・翻訳ファイルを検討する。
 
 ## 5. 未解決の技術的課題（実機検証・次期版向け）
